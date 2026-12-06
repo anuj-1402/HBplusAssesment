@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,6 +8,8 @@ import { GoogleSignInButton } from '@/src/components/GoogleSignInButton';
 import { LoadingScreen } from '@/src/components/LoadingScreen';
 import { ALLOWED_DOMAIN } from '@/src/constants/auth';
 import { useAuth } from '@/src/context/AuthContext';
+
+const hbLogo = require('../../assets/images/hbplus-logo.png');
 
 export default function LoginScreen() {
   const {
@@ -28,45 +30,59 @@ export default function LoginScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView className="flex-1 bg-white">
+      {/* Clean top bar matching hbplus.fit header */}
+      <View className="border-b border-black/10 bg-white px-5 py-4 sm:px-8">
+        <View className="mx-auto w-full max-w-4xl flex-row items-center justify-between">
+          <Image
+            source={hbLogo}
+            style={{ width: 34, height: 28 }}
+            resizeMode="contain"
+            accessibilityLabel="HB+ Logo"
+          />
+          <Text className="text-xs font-medium text-[#636363]">
+            @{ALLOWED_DOMAIN} Portal
+          </Text>
+        </View>
+      </View>
+
       <ScrollView
-        contentContainerClassName="flex-grow items-center justify-center px-5 py-10"
+        contentContainerClassName="flex-grow items-center justify-center px-5 py-12"
         keyboardShouldPersistTaps="handled"
       >
-        <View className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <View className="w-full max-w-md rounded-2xl bg-[#F5F2E9] p-8 sm:p-10">
           <View className="items-center">
-            <View className="mb-5 h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 shadow-sm">
-              <Ionicons name="shield-checkmark-outline" size={28} color="#ffffff" />
-            </View>
+            <Image
+              source={hbLogo}
+              style={{ width: 76, height: 60 }}
+              resizeMode="contain"
+              accessibilityLabel="HB+ Logo"
+            />
 
-            <Text className="text-center text-2xl font-bold tracking-tight text-slate-900">
-              HB+ Access Portal
+            <Text className="mt-5 text-center text-2xl font-bold tracking-tight text-[#1A1A1A]">
+              Sign in to HB+
             </Text>
-            <Text className="mt-2 text-center text-sm leading-5 text-slate-500">
-              Sign in with your organization Google account to access your
-              protected workspace.
-            </Text>
-          </View>
-
-          <View className="mt-6 flex-row items-center justify-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-4 py-2.5">
-            <Ionicons name="business-outline" size={16} color="#1d4ed8" />
-            <Text className="text-xs font-semibold text-blue-700">
-              Authorized domain: @{ALLOWED_DOMAIN}
+            <Text className="mt-2 text-center text-sm leading-6 text-[#636363]">
+              Use your official{' '}
+              <Text className="font-semibold text-[#1A1A1A]">
+                @{ALLOWED_DOMAIN}
+              </Text>{' '}
+              Google account to access your team workspace.
             </Text>
           </View>
 
           {error ? (
             <View
               accessibilityRole="alert"
-              className="mt-5 flex-row items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4"
+              className="mt-6 flex-row items-start gap-3 rounded-lg bg-[#FDF2F2] p-3.5"
             >
               <Ionicons
                 name="alert-circle"
-                size={20}
-                color="#dc2626"
-                style={{ marginTop: 1 }}
+                size={18}
+                color="#B42318"
+                style={{ marginTop: 2 }}
               />
-              <Text className="flex-1 text-sm font-medium leading-5 text-red-700">
+              <Text className="flex-1 text-sm font-medium leading-5 text-[#912018]">
                 {error}
               </Text>
               <Pressable
@@ -74,27 +90,24 @@ export default function LoginScreen() {
                 hitSlop={8}
                 accessibilityRole="button"
                 accessibilityLabel="Dismiss error"
-                className="rounded-md p-0.5 active:bg-red-100"
+                className="rounded p-0.5 active:bg-[#FADBD8]"
               >
-                <Ionicons name="close" size={18} color="#b91c1c" />
+                <Ionicons name="close" size={17} color="#912018" />
               </Pressable>
             </View>
           ) : null}
 
-          <View className="mt-6">
+          <View className="mt-7">
             <GoogleSignInButton
               onPress={signInWithGoogle}
               isLoading={isAuthInProgress}
             />
           </View>
 
-          <View className="mt-7 border-t border-slate-100 pt-5">
-            <View className="flex-row items-center justify-center gap-1.5">
-              <Ionicons name="lock-closed-outline" size={13} color="#64748b" />
-              <Text className="text-center text-xs text-slate-500">
-                Protected by Google OAuth 2.0 & server-side domain enforcement
-              </Text>
-            </View>
+          <View className="mt-6 border-t border-black/10 pt-5">
+            <Text className="text-center text-xs leading-5 text-[#6E6E73]">
+              Protected with Google OAuth 2.0 and domain-level access control.
+            </Text>
           </View>
         </View>
       </ScrollView>

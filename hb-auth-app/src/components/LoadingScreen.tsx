@@ -1,5 +1,7 @@
 import React from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Text, View } from 'react-native';
+
+const hbLogo = require('../../assets/images/hbplus-logo.png');
 
 interface LoadingScreenProps {
   message?: string;
@@ -9,10 +11,20 @@ export function LoadingScreen({
   message = 'Verifying session...',
 }: LoadingScreenProps) {
   return (
-    <View className="flex-1 items-center justify-center bg-slate-50 px-6">
-      <View className="items-center rounded-2xl border border-slate-200 bg-white px-8 py-7 shadow-sm">
-        <ActivityIndicator size="large" color="#2563eb" />
-        <Text className="mt-4 text-sm font-medium text-slate-600">{message}</Text>
+    <View className="flex-1 items-center justify-center bg-white px-6">
+      <View className="items-center px-6 py-6">
+        <Image
+          source={hbLogo}
+          style={{ width: 42, height: 34 }}
+          resizeMode="contain"
+          accessibilityLabel="HB+ Logo"
+        />
+        <ActivityIndicator
+          size="small"
+          color="#9F4022"
+          style={{ marginTop: 20 }}
+        />
+        <Text className="mt-3 text-sm font-medium text-[#636363]">{message}</Text>
       </View>
     </View>
   );

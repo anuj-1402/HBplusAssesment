@@ -13,23 +13,21 @@ export function RoleBadge({ role }: RoleBadgeProps) {
 
   return (
     <View
-      className={`flex-row items-center gap-1.5 rounded-full border px-3 py-1 ${
-        isAdmin
-          ? 'border-indigo-200 bg-indigo-50'
-          : 'border-emerald-200 bg-emerald-50'
+      className={`flex-row items-center gap-1.5 rounded-md px-2.5 py-1 ${
+        isAdmin ? 'bg-[#FAF0EC]' : 'bg-[#F5F2E9]'
       }`}
     >
       <Ionicons
         name={isAdmin ? 'shield-checkmark' : 'person'}
-        size={13}
-        color={isAdmin ? '#4338ca' : '#047857'}
+        size={12}
+        color={isAdmin ? '#9F4022' : '#4B4B4B'}
       />
       <Text
-        className={`text-xs font-bold tracking-wider ${
-          isAdmin ? 'text-indigo-700' : 'text-emerald-700'
+        className={`text-xs font-semibold tracking-wide ${
+          isAdmin ? 'text-[#9F4022]' : 'text-[#4B4B4B]'
         }`}
       >
-        {isAdmin ? 'ADMIN' : 'USER'}
+        {isAdmin ? 'Admin' : 'Member'}
       </Text>
     </View>
   );
