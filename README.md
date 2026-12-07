@@ -1,6 +1,15 @@
 # HB+ Access Portal — Cross-Platform Google OAuth & Domain-Restricted App
 
-# NOTE :  I've used the `@tcetmumbai.in` domain only for testing purposes in ANDROID  because I don't have access to an `@hbplus.fit` account. Otherwise, the app works strictly for `@hbplus.fit` only and blocks all other domains. To allow additional domains, append them to the `ALLOWED_DOMAINS` array in [`hb-auth-app/src/constants/auth.ts`](hb-auth-app/src/constants/auth.ts) (and update the domain list in [`hb-auth-app/supabase/schema.sql`](hb-auth-app/supabase/schema.sql)).
+# LIVE DEMO (strictly for `@hbplus.fit domain`) - (https://hbplusassesment.netlify.app)
+
+# Current Version : Works Strictly for `@hbplus.fit` domains
+
+# ANDROID DEMO - https://drive.google.com/drive/folders/1PytmI0dvef-03kR2RiBFHJRBf5cy58c.
+
+
+
+# NOTE  (Regarding ANDROID in GOOGLE DRIVE VIDEO):  I've used the `@tcetmumbai.in` domain only for testing purposes in ANDROID  because I don't have access to an `@hbplus.fit` account. Otherwise, the app works strictly for `@hbplus.fit` only and blocks all other domains. To allow additional domains, append them to the `ALLOWED_DOMAINS` array in [`hb-auth-app/src/constants/auth.ts`](hb-auth-app/src/constants/auth.ts) (and update the domain list in [`hb-auth-app/supabase/schema.sql`](hb-auth-app/supabase/schema.sql))
+
 
 
 A cross-platform **React Native + React Native for Web** (Expo SDK 52) application implementing **Google OAuth 2.0** via **Supabase**, strictly restricting access to verified **`@hbplus.fit`** email accounts with protected routing, database user storage, and role-based access control (RBAC).
