@@ -1,6 +1,11 @@
 # HB+ Access Portal — Cross-Platform Google OAuth & Domain-Restricted App
 
+# NOTE :  I've used the `@tcetmumbai.in` domain only for testing purposes in ANDROID  because I don't have access to an `@hbplus.fit` account. Otherwise, the app works strictly for `@hbplus.fit` only and blocks all other domains. To allow additional domains, append them to the `ALLOWED_DOMAINS` array in [`hb-auth-app/src/constants/auth.ts`](hb-auth-app/src/constants/auth.ts) (and update the domain list in [`hb-auth-app/supabase/schema.sql`](hb-auth-app/supabase/schema.sql)).
+
+
 A cross-platform **React Native + React Native for Web** (Expo SDK 52) application implementing **Google OAuth 2.0** via **Supabase**, strictly restricting access to verified **`@hbplus.fit`** email accounts with protected routing, database user storage, and role-based access control (RBAC).
+
+> **Android Demo (Google Drive):** [https://drive.google.com/drive/folders/1PytmI0dvef-03kR2RiBFHJRBf5cy58c1?usp=drive_link](https://drive.google.com/drive/folders/1PytmI0dvef-03kR2RiBFHJRBf5cy58c1?usp=drive_link)
 
 > **Live Web Deployment (Netlify):** [https://hbplusassesment.netlify.app](https://hbplusassesment.netlify.app)
 
@@ -35,6 +40,7 @@ A cross-platform **React Native + React Native for Web** (Expo SDK 52) applicati
 ```text
 HB-Assesment/
 ├── README.md
+├── netlify.toml                        # Netlify build & SPA redirect config
 └── hb-auth-app/
     ├── app/
     │   ├── _layout.tsx                 # Root layout (NativeWind CSS + AuthProvider)
@@ -135,10 +141,9 @@ New users default to `role = 'user'` in `public.profiles`. To test the Admin vie
 3. Refresh `/dashboard` to see the **`ADMIN`** badge and the **Admin Panel — Organization Directory**.
 
 ### 8. Deploy Web to Netlify
-1. Build command: `npx expo export -p web` (from `hb-auth-app/`)
-2. Publish directory: `dist`
-3. Add an SPA redirect rule (`/* /index.html 200`) via `netlify.toml` or `public/_redirects` so direct routes like `/dashboard` work on refresh.
-4. Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in Netlify Environment Variables, then add the Netlify URL to Google Cloud origins and Supabase Redirect URLs.
+`netlify.toml` is pre-configured at the repository root (`base = "hb-auth-app"`, `command = "npx expo export -p web"`, `publish = "dist"`, and `/* -> /index.html 200` SPA rewrite):
+1. Import the repository on Netlify (build settings are read automatically from `netlify.toml`).
+2. Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in Netlify Environment Variables, then add the live Netlify URL to Google Cloud Authorized JavaScript origins and Supabase Redirect URLs.
 
 ---
 
@@ -206,3 +211,7 @@ Domain restriction is enforced across **three independent layers** so it cannot 
   Covers valid `@hbplus.fit` emails (case/whitespace normalization), `@gmail.com` rejection, subdomain/lookalike spoofing attempts, malformed inputs, and the exact error constant.
 - **End-to-End Verification Note:**
   Because I do not hold an `@hbplus.fit` Google Workspace account, end-to-end Google OAuth login, `profiles` creation, RBAC (`admin`/`user`), and mobile deep-link redirects were verified during development using a temporary organization Google Workspace domain (`@tcetmumbai.in`) alongside `@gmail.com` rejection on both Web and a physical Android device, and then locked strictly back to `@hbplus.fit` in both `src/constants/auth.ts` and `supabase/schema.sql` prior to submission.
+
+---
+
+> **NOTE:** I've used the `@tcetmumbai.in` domain only for testing purposes because I don't have access to an `@hbplus.fit` account. Otherwise, the app works strictly for `@hbplus.fit` only and blocks all other domains. To allow additional domains, append them to the `ALLOWED_DOMAINS` array in [`hb-auth-app/src/constants/auth.ts`](hb-auth-app/src/constants/auth.ts) (and update the domain list in [`hb-auth-app/supabase/schema.sql`](hb-auth-app/supabase/schema.sql)).
