@@ -15,6 +15,10 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+-- Grant authenticated users read access (RLS policies still enforce domain & role)
+grant usage on schema public to authenticated;
+grant select on public.profiles to authenticated;
+
 -- Helper function to check admin role without triggering RLS recursion
 create or replace function public.is_admin()
 returns boolean
