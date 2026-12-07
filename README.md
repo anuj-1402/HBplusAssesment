@@ -2,7 +2,7 @@
 
 A cross-platform **React Native + React Native for Web** (Expo SDK 52) application implementing **Google OAuth 2.0** via **Supabase**, strictly restricting access to verified **`@hbplus.fit`** email accounts with protected routing, database user storage, and role-based access control (RBAC).
 
-> **Live Web Deployment (Netlify):** `[Add your deployed Netlify URL here](https://your-site.netlify.app)`
+> **Live Web Deployment (Netlify):** [https://hbplusassesment.netlify.app](https://hbplusassesment.netlify.app)
 
 ---
 
